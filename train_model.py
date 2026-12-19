@@ -1,5 +1,5 @@
 """
-Fake News Detection — training script.
+Fake News Detection, training script.
 Student project (BTech CSE, Data Science) by Kalyan.
 
 Trains one TF-IDF + Logistic Regression pipeline on BOTH supplied
@@ -11,7 +11,7 @@ Kaggle datasets, combined:
      - overall/overall/celebrityDataset/{fake,real}/*.txt  (540 + 540)
      - training/training/fakeNewsDataset/{fake,legit}/*.txt (490 + 490)
      - Testing_dataset/testingSet/{fake,real}/*.txt        (50 + 50)
-     Catalog CSVs in that zip are skipped — they duplicate the .txt files.
+     Catalog CSVs in that zip are skipped, they duplicate the .txt files.
 
 Usage:
     python train_model.py                 # uses data/ if present
@@ -23,7 +23,7 @@ Put the two zip files (or their extracted contents) in data/:
 
 Output: model/fake_news_model.joblib and model/metrics.json
 If no dataset is found, a small built-in sample set is used instead,
-so training never crashes — the app then clearly says it is in
+so training never crashes, the app then clearly says it is in
 sample/demo mode.
 """
 
@@ -46,15 +46,15 @@ MODEL_DIR = BASE / "model"
 MODEL_PATH = MODEL_DIR / "fake_news_model.joblib"
 METRICS_PATH = MODEL_DIR / "metrics.json"
 
-# Small built-in fallback only — used when neither dataset is present.
+# Small built-in fallback only, used when neither dataset is present.
 SAMPLE_DATA = [
     ("Government announces new metro line for Hyderabad", "The state government on Tuesday announced a new metro rail line connecting the airport to the city centre. Officials said construction will begin next year and the project is expected to take three years to complete.", 0),
     ("Scientists confirm water found on the Moon", "Researchers at the national space agency said new readings from the lunar orbiter confirm the presence of water ice in permanently shadowed craters near the Moon's south pole.", 0),
     ("Local college wins national coding competition", "Students from the computer science department won first place at the national coding championship held in Bengaluru, beating 120 teams from across the country.", 0),
     ("RBI keeps repo rate unchanged at 6.5 percent", "The Reserve Bank of India on Friday kept the repo rate unchanged, citing inflation concerns and global economic uncertainty. Economists had widely expected the decision.", 0),
     ("SHOCKING! Scientists prove aliens built the pyramids overnight", "SECRET documents leaked by an insider PROVE that aliens built the pyramids in one night and the government has been hiding it for 5000 years. Share before they delete this!", 1),
-    ("You won't BELIEVE what this actor did — doctors hate him", "This one weird trick discovered by a local man will make you rich overnight. Banks are furious and trying to ban it. Click now before it is gone forever!", 1),
-    ("BREAKING: Celebrity dies in crash — but nobody can confirm it", "Unverified reports claim a famous actor died in a car crash last night. No hospital, police or family member has confirmed anything, but social media is exploding.", 1),
+    ("You won't BELIEVE what this actor did, doctors hate him", "This one weird trick discovered by a local man will make you rich overnight. Banks are furious and trying to ban it. Click now before it is gone forever!", 1),
+    ("BREAKING: Celebrity dies in crash, but nobody can confirm it", "Unverified reports claim a famous actor died in a car crash last night. No hospital, police or family member has confirmed anything, but social media is exploding.", 1),
     ("Miracle cure found: drink this and never get sick again", "Doctors don't want you to know this secret drink cures every disease in 24 hours. Big pharma is hiding it. One glass a day and you will never need a hospital again!", 1),
 ]
 
@@ -134,7 +134,7 @@ def main() -> None:
     df = pd.concat([p for p in parts if not p.empty], ignore_index=True)
     source = "kaggle_combined"
     if df.empty:
-        print("No dataset found — training on the small built-in sample set.")
+        print("No dataset found, training on the small built-in sample set.")
         df = pd.DataFrame(SAMPLE_DATA, columns=["title", "text", "label"])
         df["text"] = (df["title"] + " " + df["text"]).map(clean)
         df = df[["text", "label"]]

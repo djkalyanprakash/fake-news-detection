@@ -1,5 +1,5 @@
 """
-Fake News Detection — Streamlit app.
+Fake News Detection, Streamlit app.
 Student project (BTech CSE, Data Science) by Kalyan.
 
 Run:
@@ -13,12 +13,12 @@ and says so clearly on screen, instead of crashing.
 
 The model only knows 2016–2018 training data, so it cannot judge
 recent events. The optional live check searches current news for the
-headline and shows real recent coverage next to the model verdict —
-only from the outlets in TRACKED_OUTLETS — then cross-checks the
+headline and shows real recent coverage next to the model verdict -
+only from the outlets in TRACKED_OUTLETS, then cross-checks the
 model verdict against that coverage. If a Gemini API key is set in
 Streamlit secrets (GEMINI_API_KEY), Gemini briefly summarises
 whether that coverage supports the headline. Without a key the live
-check still works — it just shows the sources without a summary.
+check still works, it just shows the sources without a summary.
 The live check is off when the user unticks it, and then nothing
 leaves the app.
 """
@@ -48,17 +48,17 @@ MODEL_B64_PATH = BASE / "model" / "fake_news_model.joblib.b64"
 METRICS_PATH = BASE / "model" / "metrics.json"
 
 EXAMPLES = {
-    "Real — metro announcement": (
+    "Real, metro announcement": (
         "Government announces new metro line for Hyderabad",
         "The state government on Tuesday announced a new metro rail line connecting "
         "the airport to the city centre. Officials said construction will begin next "
         "year and the project is expected to take three years to complete."),
-    "Fake — miracle cure": (
+    "Fake, miracle cure": (
         "Miracle cure found: drink this and never get sick again",
         "Doctors don't want you to know this secret drink cures every disease in "
         "24 hours. Big pharma is hiding it. One glass a day and you will never "
         "need a hospital again!"),
-    "Fake — shocking alien claim": (
+    "Fake, shocking alien claim": (
         "SHOCKING! Scientists prove aliens built the pyramids overnight",
         "SECRET documents leaked by an insider PROVE that aliens built the pyramids "
         "in one night and the government has been hiding it for 5000 years. "
@@ -209,7 +209,7 @@ def live_news_search(query: str, max_results: int = 5):
         except Exception:
             failed += 1
     if not kept and failed:
-        return [], ("Live news search is unavailable right now — "
+        return [], ("Live news search is unavailable right now, "
                     "check your connection and try again.")
     # Rank by relevance: site-restricted searches return loosely
     # related items too, so count how many headline words appear
@@ -320,7 +320,7 @@ def gemini_assessment(api_key: str, headline: str, results):
         "Headline to check: " + headline.strip() + "\n\n"
         "Recent news coverage found for this headline:\n" + coverage + "\n\n"
         "In two or three short sentences, say whether this coverage supports "
-        "the headline, contradicts it, or is unclear — judging ONLY from the "
+        "the headline, contradicts it, or is unclear, judging ONLY from the "
         "articles listed above, not from your own knowledge. If the coverage "
         "does not actually cover the headline's claim, say so plainly."
     )
@@ -361,16 +361,16 @@ def show_live_check(headline: str, article: str,
         return
     if not results:
         if ml_verdict == "Real":
-            st.info("No recent coverage found — the model says the writing "
+            st.info("No recent coverage found, the model says the writing "
                     "looks real, but no outlet has reported this yet. It "
                     "may be too new, too local, or worded differently.")
         elif ml_verdict == "Fake":
             st.info("No outlet has reported this either, which lines up "
-                    "with the model — but no coverage alone does not prove "
+                    "with the model, but no coverage alone does not prove "
                     "a claim false.")
         else:
             st.info("No recent coverage found for this headline. That does "
-                    "not prove it is false — it may be too new, too local, "
+                    "not prove it is false, it may be too new, too local, "
                     "or worded differently. Try the exact headline from "
                     "the article you saw.")
         return
@@ -379,18 +379,18 @@ def show_live_check(headline: str, article: str,
                f"outlet{'s' if len(outlets) != 1 else ''}.")
     for r in results:
         meta = " · ".join(p for p in (r["source"], r["published"]) if p)
-        st.markdown(f"— [{r['title']}]({r['link']})"
+        st.markdown(f"- [{r['title']}]({r['link']})"
                     + (f"  \n  <span class='muted'>{meta}</span>"
                        if meta else ""),
                     unsafe_allow_html=True)
     st.caption("Read the coverage above to judge whether the claim is "
-               "actually true — the model verdict is only about writing "
+               "actually true, the model verdict is only about writing "
                "style, not facts.")
     if ml_verdict == "Fake" and len(outlets) >= 2:
         st.warning(
             f"The model called this Fake, but {len(outlets)} news outlets "
             "are reporting it. The model only judges writing style and "
-            "knows nothing about recent events — when the model and live "
+            "knows nothing about recent events, when the model and live "
             "coverage disagree like this, the coverage is the stronger "
             "signal.")
     elif ml_verdict == "Real" and len(outlets) >= 2:
@@ -425,12 +425,12 @@ st.markdown('<div class="kicker">Student project · Machine learning</div>', uns
 st.title("Fake News Detection")
 st.write("Paste a news headline and article. The model estimates whether it "
          "reads like real or fake news, and shows how confident it is. "
-         "It works best on a full article — a one-line question or a headline "
+         "It works best on a full article, a one-line question or a headline "
          "on its own gives an unreliable result, and the model cannot check "
          "facts or recent events.")
 
 if is_fallback:
-    st.warning("Demo mode — the trained model file was not found, so this is "
+    st.warning("Demo mode, the trained model file was not found, so this is "
                "running on a small built-in sample. Run `python train_model.py` "
                "with the Kaggle datasets in `data/` for the full model.")
 elif metrics:
@@ -454,7 +454,7 @@ def _fill_example():
         st.session_state.headline, st.session_state.article = EXAMPLES[choice]
 
 
-st.selectbox("Try an example", ["— Write your own —", *EXAMPLES],
+st.selectbox("Try an example", ["- Write your own -", *EXAMPLES],
              key="example_choice", on_change=_fill_example)
 
 with st.form("analyse"):
@@ -477,7 +477,7 @@ if submitted:
     full = f"{headline} {article}".strip()
     if len(clean(full)) < 20:
         if headline.strip() and live_check:
-            st.info("Too little text for the model — it needs a headline "
+            st.info("Too little text for the model, it needs a headline "
                     "and at least a few sentences. Showing the live news "
                     "check for the headline instead.")
             show_live_check(headline, article)
@@ -492,7 +492,7 @@ if submitted:
         word_count = len(clean(full).split())
         if word_count < 40:
             st.warning(
-                f"Short text — only {word_count} words. The model judges "
+                f"Short text, only {word_count} words. The model judges "
                 "writing style, and with this little text the verdict is "
                 "little better than a guess. Paste the full article for a "
                 "meaningful result.")
@@ -507,7 +507,7 @@ if submitted:
             st.write("**Words that influenced this result most:**")
             st.write(", ".join(f"`{w}` ({c:+.2f})" for w, c in words))
         st.caption("A high score means the writing resembles fake articles in the "
-                   "training data — it is not proof that a claim is false. "
+                   "training data, it is not proof that a claim is false. "
                    "The model was trained on 2016–2018 articles and knows "
                    "nothing about recent events, so it cannot tell you whether "
                    "something that happened this year is true. "
@@ -523,7 +523,7 @@ if submitted:
 if st.session_state.history:
     st.subheader("Recent checks")
     for item in st.session_state.history:
-        st.write(f"— {item['headline']} · **{item['verdict']}** ({item['confidence']:.0%})")
+        st.write(f"- {item['headline']} · **{item['verdict']}** ({item['confidence']:.0%})")
     if st.button("Clear history"):
         st.session_state.history = []
         st.rerun()
@@ -533,5 +533,5 @@ st.markdown('<p class="muted">Trained on two Kaggle datasets combined: Fake/True
             '(23,481 fake + 21,417 real articles) and a 2,260-article fake/real text '
             'collection. Mostly 2016–2018 US and celebrity news, so results are '
             'weakest on recent or non-English stories. Built by Kalyan, BTech CSE '
-            '(Data Science), 3rd year — a student project, not a fact-checker.</p>',
+            '(Data Science), 3rd year, a student project, not a fact-checker.</p>',
             unsafe_allow_html=True)

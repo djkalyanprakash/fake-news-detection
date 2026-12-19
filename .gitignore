@@ -11,13 +11,13 @@ data/*.zip
 data/*.csv
 data/*.txt
 
-# Trained model binary — the model is tracked as model/fake_news_model.joblib.b64
+# Trained model binary, the model is tracked as model/fake_news_model.joblib.b64
 *.joblib
 
 # Streamlit secrets
 .streamlit/secrets.toml
 
-# Secrets and credentials — never commit these
+# Secrets and credentials, never commit these
 .env
 *.pem
 *.key

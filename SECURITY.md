@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-If you find a security problem in this project, please open a GitHub issue and describe it briefly. Do not post sensitive details, exploit code, or anyone's personal data in the issue — just enough for me to understand and reproduce the problem. I will look into it and fix it as soon as I can.
+If you find a security problem in this project, please open a GitHub issue and describe it briefly. Do not post sensitive details, exploit code, or anyone's personal data in the issue, just enough for me to understand and reproduce the problem. I will look into it and fix it as soon as I can.
 
 ## What this repo contains
 
